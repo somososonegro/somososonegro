@@ -1,0 +1,2003 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oso Negro — Creando contenido que deja huella</title>
+  <meta name="description" content="Productora audiovisual en Panamá. Fotografía, video y estrategia digital para marcas que quieren resultados reales." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       VARIABLES & RESET
+    ============================================================ */
+    :root {
+      --negro: #292929;
+      --crema: #e4e2dd;
+      --blanco: #ffffff;
+      --crema-oscuro: #d4d1cb;
+      --negro-suave: #363636;
+      --font-display: 'Cairo', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --max-w: 1200px;
+      --pad-section: 110px;
+      --pad-section-mobile: 70px;
+      --radius: 4px;
+      --transition: 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--crema);
+      color: var(--negro);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ============================================================
+       CUSTOM CURSOR
+    ============================================================ */
+    .cursor {
+      width: 12px; height: 12px;
+      background: var(--crema);
+      border-radius: 50%;
+      position: fixed;
+      top: 0; left: 0;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.15s ease, width 0.3s ease, height 0.3s ease, background 0.3s ease;
+      mix-blend-mode: difference;
+    }
+    .cursor.hover {
+      width: 40px; height: 40px;
+    }
+
+    /* ============================================================
+       SCROLL ANIMATIONS
+    ============================================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ============================================================
+       NAV
+    ============================================================ */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 24px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background var(--transition), padding var(--transition), backdrop-filter var(--transition);
+    }
+    .nav.scrolled {
+      background: rgba(41, 41, 41, 0.96);
+      backdrop-filter: blur(12px);
+      padding: 16px 48px;
+      border-bottom: 1px solid rgba(228, 226, 221, 0.1);
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 22px;
+      letter-spacing: 0.12em;
+      color: var(--crema);
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      align-items: center;
+    }
+    .nav-links a {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(228, 226, 221, 0.7);
+      transition: color var(--transition);
+    }
+    .nav-links a:hover { color: var(--crema); }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .lang-toggle {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .lang-btn {
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      color: rgba(228, 226, 221, 0.5);
+      background: none;
+      border: none;
+      cursor: none;
+      padding: 4px 8px;
+      transition: color var(--transition);
+      text-transform: uppercase;
+    }
+    .lang-btn.active { color: var(--crema); }
+    .lang-btn:hover { color: var(--crema); }
+    .lang-sep { color: rgba(228, 226, 221, 0.3); font-size: 11px; }
+
+    .nav-cta {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--negro);
+      background: var(--crema);
+      padding: 10px 22px;
+      border-radius: var(--radius);
+      transition: background var(--transition), color var(--transition), transform var(--transition);
+    }
+    .nav-cta:hover {
+      background: var(--blanco);
+      transform: translateY(-1px);
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--crema);
+      transition: var(--transition);
+    }
+    .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--negro);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: var(--font-display);
+      font-size: 42px;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--crema);
+      transition: opacity var(--transition);
+    }
+    .mobile-menu a:hover { opacity: 0.6; }
+    .mobile-menu .mobile-cta {
+      font-size: 16px;
+      background: var(--crema);
+      color: var(--negro);
+      padding: 14px 36px;
+      border-radius: var(--radius);
+    }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 700px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: var(--negro);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('HERO_PLACEHOLDER.jpg');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.35;
+      transform: scale(1.05);
+      animation: heroZoom 12s ease-out forwards;
+    }
+
+    /* VIDEO VERSION — uncomment when showreel is ready
+    .hero-bg-video {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      opacity: 0.35;
+    } */
+
+    @keyframes heroZoom {
+      from { transform: scale(1.08); }
+      to { transform: scale(1.0); }
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(41,41,41,0.5) 0%,
+        rgba(41,41,41,0.6) 50%,
+        rgba(41,41,41,0.85) 100%
+      );
+    }
+
+    /* Grain texture */
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      opacity: 0.4;
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 24px;
+      max-width: 900px;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(228, 226, 221, 0.6);
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.3s forwards;
+    }
+
+    .hero-headline {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(64px, 9vw, 120px);
+      line-height: 0.95;
+      text-transform: uppercase;
+      color: var(--crema);
+      letter-spacing: -0.01em;
+      margin-bottom: 28px;
+    }
+
+    .hero-headline .line {
+      display: block;
+      overflow: hidden;
+    }
+    .hero-headline .line span {
+      display: block;
+      opacity: 0;
+      transform: translateY(100%);
+      animation: slideUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .hero-headline .line:nth-child(1) span { animation-delay: 0.5s; }
+    .hero-headline .line:nth-child(2) span { animation-delay: 0.7s; }
+    .hero-headline .line:nth-child(3) span { animation-delay: 0.9s; }
+
+    .hero-sub {
+      font-family: var(--font-body);
+      font-size: clamp(15px, 1.8vw, 18px);
+      font-weight: 300;
+      color: rgba(228, 226, 221, 0.75);
+      line-height: 1.6;
+      max-width: 520px;
+      margin: 0 auto 40px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 1.2s forwards;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 1.4s forwards;
+    }
+
+    .btn-primary {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: var(--crema);
+      color: var(--negro);
+      padding: 15px 32px;
+      border-radius: var(--radius);
+      border: 2px solid var(--crema);
+      transition: background var(--transition), color var(--transition), transform var(--transition);
+      cursor: none;
+    }
+    .btn-primary:hover {
+      background: transparent;
+      color: var(--crema);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: transparent;
+      color: var(--crema);
+      padding: 15px 32px;
+      border-radius: var(--radius);
+      border: 2px solid rgba(228, 226, 221, 0.4);
+      transition: border-color var(--transition), background var(--transition), transform var(--transition);
+      cursor: none;
+    }
+    .btn-secondary:hover {
+      border-color: var(--crema);
+      background: rgba(228, 226, 221, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 1.8s forwards;
+    }
+    .hero-scroll span {
+      font-family: var(--font-body);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(228, 226, 221, 0.4);
+    }
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: rgba(228, 226, 221, 0.3);
+      animation: scrollPulse 2s ease infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.3; transform: scaleY(1); }
+      50% { opacity: 0.8; transform: scaleY(0.6); }
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(100%); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ============================================================
+       SECTION COMMONS
+    ============================================================ */
+    .section { padding: var(--pad-section) 48px; }
+    .section-inner { max-width: var(--max-w); margin: 0 auto; }
+
+    .section-label {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-label::after {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: currentColor;
+      opacity: 0.4;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(36px, 5vw, 64px);
+      line-height: 1.0;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+    }
+
+    /* Dark section variants */
+    .section-dark {
+      background: var(--negro);
+      color: var(--crema);
+    }
+    .section-dark .section-label { color: rgba(228,226,221,0.5); }
+
+    .section-light {
+      background: var(--crema);
+      color: var(--negro);
+    }
+    .section-light .section-label { color: rgba(41,41,41,0.5); }
+
+    /* ============================================================
+       NOSOTROS
+    ============================================================ */
+    .nosotros-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      margin-top: 60px;
+    }
+
+    .nosotros-img-wrap {
+      position: relative;
+    }
+    .nosotros-img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      border-radius: var(--radius);
+      /* ➡️ REEMPLAZAR con: FOTOS_EQUIPO_HORIZONTAL-4.jpg */
+      background: var(--crema-oscuro);
+      display: block;
+    }
+    .nosotros-img-wrap::before {
+      content: '';
+      position: absolute;
+      top: -16px; left: -16px;
+      width: 100%; height: 100%;
+      border: 1px solid rgba(41,41,41,0.15);
+      border-radius: var(--radius);
+      z-index: -1;
+    }
+
+    .nosotros-content { }
+
+    .nosotros-text {
+      font-size: 17px;
+      font-weight: 300;
+      line-height: 1.75;
+      color: rgba(41,41,41,0.8);
+      margin-top: 24px;
+      margin-bottom: 40px;
+    }
+
+    .nosotros-quote {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 22px;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: var(--negro);
+      border-left: 3px solid var(--negro);
+      padding-left: 20px;
+      margin-bottom: 48px;
+      line-height: 1.3;
+    }
+
+    .valores-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .valor-card {
+      padding: 24px;
+      background: var(--negro);
+      color: var(--crema);
+      border-radius: var(--radius);
+      transition: transform var(--transition);
+    }
+    .valor-card:hover { transform: translateY(-4px); }
+    .valor-icon { font-size: 22px; margin-bottom: 12px; }
+    .valor-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+    .valor-desc {
+      font-size: 13px;
+      font-weight: 300;
+      line-height: 1.6;
+      color: rgba(228,226,221,0.7);
+    }
+
+    /* ============================================================
+       SERVICIOS
+    ============================================================ */
+    .servicios-header {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 60px;
+    }
+    .servicios-sub {
+      font-size: 17px;
+      font-weight: 300;
+      color: rgba(228,226,221,0.65);
+      max-width: 500px;
+      line-height: 1.6;
+      margin-top: 16px;
+    }
+
+    .servicios-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+    }
+
+    .servicio-card {
+      background: var(--negro-suave);
+      padding: 56px 48px;
+      position: relative;
+      overflow: hidden;
+      transition: background var(--transition);
+    }
+    .servicio-card:first-child { border-radius: var(--radius) 0 0 var(--radius); }
+    .servicio-card:last-child { border-radius: 0 var(--radius) var(--radius) 0; }
+    .servicio-card:hover { background: #3a3a3a; }
+
+    .servicio-num {
+      font-family: var(--font-display);
+      font-size: 80px;
+      font-weight: 900;
+      color: rgba(228,226,221,0.06);
+      position: absolute;
+      top: 20px; right: 30px;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .servicio-icon {
+      font-size: 28px;
+      margin-bottom: 24px;
+    }
+    .servicio-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 32px;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: var(--crema);
+      margin-bottom: 16px;
+      line-height: 1.1;
+    }
+    .servicio-desc {
+      font-size: 15px;
+      font-weight: 300;
+      color: rgba(228,226,221,0.65);
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+    .servicio-list {
+      margin-bottom: 40px;
+    }
+    .servicio-list li {
+      font-size: 13px;
+      font-weight: 400;
+      color: rgba(228,226,221,0.75);
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(228,226,221,0.08);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .servicio-list li::before {
+      content: '—';
+      color: rgba(228,226,221,0.4);
+      font-size: 11px;
+    }
+
+    .btn-servicio {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--crema);
+      border: 1px solid rgba(228,226,221,0.3);
+      padding: 12px 24px;
+      border-radius: var(--radius);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: border-color var(--transition), background var(--transition), transform var(--transition);
+      cursor: none;
+    }
+    .btn-servicio:hover {
+      border-color: var(--crema);
+      background: rgba(228,226,221,0.08);
+      transform: translateX(4px);
+    }
+    .btn-servicio span { transition: transform var(--transition); }
+    .btn-servicio:hover span { transform: translateX(4px); }
+
+    .servicios-nota {
+      text-align: center;
+      padding: 24px;
+      font-size: 13px;
+      font-weight: 300;
+      color: rgba(228,226,221,0.45);
+      letter-spacing: 0.03em;
+      margin-top: 2px;
+      background: var(--negro-suave);
+      border-radius: 0 0 var(--radius) var(--radius);
+    }
+
+    /* ============================================================
+       RESULTADOS
+    ============================================================ */
+    .resultados-header {
+      margin-bottom: 60px;
+    }
+    .resultados-sub {
+      font-size: 16px;
+      font-weight: 300;
+      color: rgba(41,41,41,0.6);
+      margin-top: 12px;
+    }
+
+    .resultados-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 80px;
+    }
+
+    .resultado-card {
+      background: var(--negro);
+      color: var(--crema);
+      padding: 48px 40px;
+      border-radius: var(--radius);
+      position: relative;
+      overflow: hidden;
+      transition: transform var(--transition);
+    }
+    .resultado-card:hover { transform: translateY(-6px); }
+
+    .resultado-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--crema);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.5s ease;
+    }
+    .resultado-card:hover::before { transform: scaleX(1); }
+
+    .resultado-emoji { font-size: 32px; margin-bottom: 20px; }
+    .resultado-stat {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 48px;
+      text-transform: uppercase;
+      line-height: 1;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+    .resultado-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 18px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: rgba(228,226,221,0.6);
+      margin-bottom: 16px;
+    }
+    .resultado-desc {
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 1.7;
+      color: rgba(228,226,221,0.65);
+    }
+
+    /* Marquee clientes */
+    .clientes-section {
+      border-top: 1px solid rgba(41,41,41,0.12);
+      padding-top: 60px;
+    }
+    .clientes-label {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(41,41,41,0.45);
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .marquee-wrap {
+      overflow: hidden;
+      mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    }
+    .marquee-track {
+      display: flex;
+      gap: 0;
+      animation: marquee 30s linear infinite;
+      width: max-content;
+    }
+    .marquee-item {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(41,41,41,0.4);
+      padding: 0 32px;
+      white-space: nowrap;
+      transition: color var(--transition);
+    }
+    .marquee-item:hover { color: var(--negro); }
+    .marquee-sep {
+      color: rgba(41,41,41,0.2);
+      padding: 0 8px;
+      font-size: 10px;
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ============================================================
+       PORTAFOLIO
+    ============================================================ */
+    .portafolio-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .portafolio-filters {
+      display: flex;
+      gap: 8px;
+    }
+    .filter-btn {
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 8px 18px;
+      border: 1px solid rgba(41,41,41,0.2);
+      border-radius: 100px;
+      background: transparent;
+      color: rgba(41,41,41,0.5);
+      cursor: none;
+      transition: all var(--transition);
+    }
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--negro);
+      color: var(--crema);
+      border-color: var(--negro);
+    }
+
+    .portafolio-grid {
+      columns: 3;
+      column-gap: 12px;
+    }
+    .port-item {
+      break-inside: avoid;
+      margin-bottom: 12px;
+      overflow: hidden;
+      border-radius: var(--radius);
+      cursor: none;
+      position: relative;
+    }
+    .port-item img {
+      width: 100%;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      /* ➡️ Reemplazar src con tus fotos reales */
+      background: var(--crema-oscuro);
+      aspect-ratio: 4/3;
+      object-fit: cover;
+    }
+    .port-item:nth-child(3n+2) img { aspect-ratio: 3/4; }
+    .port-item:nth-child(5n+1) img { aspect-ratio: 1/1; }
+
+    .port-item:hover img { transform: scale(1.04); }
+
+    .port-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(41,41,41,0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+    .port-item:hover .port-overlay { opacity: 1; }
+    .port-overlay-icon {
+      font-size: 24px;
+      color: var(--crema);
+    }
+
+    .portafolio-cta-wrap {
+      text-align: center;
+      margin-top: 56px;
+    }
+    .btn-behance {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--negro);
+      border: 2px solid var(--negro);
+      padding: 16px 36px;
+      border-radius: var(--radius);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: background var(--transition), color var(--transition), transform var(--transition);
+      cursor: none;
+    }
+    .btn-behance:hover {
+      background: var(--negro);
+      color: var(--crema);
+      transform: translateY(-2px);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(41,41,41,0.96);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 90vh;
+      object-fit: contain;
+      border-radius: var(--radius);
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 24px; right: 24px;
+      font-size: 28px;
+      color: var(--crema);
+      background: none;
+      border: none;
+      cursor: none;
+      opacity: 0.7;
+      transition: opacity var(--transition);
+    }
+    .lightbox-close:hover { opacity: 1; }
+
+    /* ============================================================
+       EQUIPO
+    ============================================================ */
+    .equipo-header { margin-bottom: 64px; }
+    .equipo-sub {
+      font-size: 16px;
+      font-weight: 300;
+      color: rgba(228,226,221,0.55);
+      margin-top: 12px;
+    }
+
+    .equipo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .team-card {
+      background: var(--negro-suave);
+      overflow: hidden;
+      border-radius: var(--radius);
+      transition: background var(--transition);
+    }
+    .team-card:hover { background: #3d3d3d; }
+
+    .team-img-wrap {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 3/4;
+      background: #3a3a3a;
+    }
+    .team-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      /* ➡️ REEMPLAZAR src:
+         Andrés: foto-andres.jpg
+         Valeria: foto-valeria.jpg
+         Victoria: foto-victoria.jpg
+         Tamaño recomendado: 600x800px mínimo
+      */
+    }
+    .team-card:hover .team-img { transform: scale(1.04); }
+
+    .team-img-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 64px;
+      font-weight: 900;
+      color: rgba(228,226,221,0.15);
+      letter-spacing: -0.02em;
+    }
+
+    .team-info {
+      padding: 28px 28px 32px;
+    }
+    .team-name {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 22px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--crema);
+      margin-bottom: 4px;
+    }
+    .team-role {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(228,226,221,0.45);
+      margin-bottom: 16px;
+    }
+    .team-desc {
+      font-size: 13px;
+      font-weight: 300;
+      line-height: 1.7;
+      color: rgba(228,226,221,0.65);
+    }
+
+    /* ============================================================
+       CONTACTO
+    ============================================================ */
+    .contacto-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .contacto-text { }
+    .contacto-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(42px, 5.5vw, 72px);
+      text-transform: uppercase;
+      line-height: 0.95;
+      letter-spacing: -0.01em;
+      color: var(--crema);
+      margin-bottom: 24px;
+    }
+    .contacto-desc {
+      font-size: 16px;
+      font-weight: 300;
+      color: rgba(228,226,221,0.6);
+      line-height: 1.7;
+      margin-bottom: 0;
+    }
+
+    .contacto-actions { }
+
+    .contact-btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 48px;
+    }
+
+    .btn-contact {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 28px;
+      border-radius: var(--radius);
+      border: 1px solid;
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: transform var(--transition), background var(--transition);
+      cursor: none;
+    }
+    .btn-contact:hover { transform: translateX(6px); }
+
+    .btn-whatsapp {
+      background: rgba(228,226,221,0.06);
+      border-color: rgba(228,226,221,0.2);
+      color: var(--crema);
+    }
+    .btn-whatsapp:hover { background: rgba(228,226,221,0.12); border-color: rgba(228,226,221,0.4); }
+
+    .btn-email {
+      background: var(--crema);
+      border-color: var(--crema);
+      color: var(--negro);
+    }
+    .btn-email:hover { background: var(--blanco); border-color: var(--blanco); }
+
+    .btn-contact-icon {
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .btn-contact-text { flex: 1; }
+    .btn-contact-arrow { opacity: 0.5; transition: opacity var(--transition), transform var(--transition); }
+    .btn-contact:hover .btn-contact-arrow { opacity: 1; transform: translateX(4px); }
+
+    .contacto-info {
+      border-top: 1px solid rgba(228,226,221,0.1);
+      padding-top: 28px;
+    }
+    .contacto-info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      font-weight: 300;
+      color: rgba(228,226,221,0.5);
+    }
+    .contacto-info-row span:first-child { font-size: 15px; flex-shrink: 0; }
+
+    .contacto-socials {
+      display: flex;
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .social-link {
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(228,226,221,0.4);
+      transition: color var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .social-link:hover { color: var(--crema); }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    .footer {
+      background: #1e1e1e;
+      padding: 40px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .footer-logo {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 18px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--crema);
+    }
+    .footer-slogan {
+      font-size: 12px;
+      font-weight: 300;
+      color: rgba(228,226,221,0.4);
+      letter-spacing: 0.05em;
+      margin-top: 3px;
+    }
+    .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+    .footer-links a {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(228,226,221,0.4);
+      transition: color var(--transition);
+    }
+    .footer-links a:hover { color: var(--crema); }
+    .footer-copy {
+      font-size: 11px;
+      color: rgba(228,226,221,0.25);
+      letter-spacing: 0.05em;
+    }
+
+    /* ============================================================
+       BILINGUAL — TRANSLATIONS
+    ============================================================ */
+    [data-lang="en"] { display: none; }
+    body.lang-en [data-lang="es"] { display: none; }
+    body.lang-en [data-lang="en"] { display: initial; }
+    /* For block elements */
+    body.lang-en [data-lang-block="es"] { display: none; }
+    [data-lang-block="en"] { display: none; }
+    body.lang-en [data-lang-block="en"] { display: block; }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 1024px) {
+      .nosotros-grid { grid-template-columns: 1fr; gap: 48px; }
+      .nosotros-img-wrap::before { display: none; }
+      .contacto-inner { grid-template-columns: 1fr; gap: 48px; }
+      .valores-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .section { padding: var(--pad-section-mobile) 24px; }
+      .nav { padding: 20px 24px; }
+      .nav.scrolled { padding: 14px 24px; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .servicios-grid { grid-template-columns: 1fr; }
+      .servicio-card:first-child { border-radius: var(--radius) var(--radius) 0 0; }
+      .servicio-card:last-child { border-radius: 0 0 var(--radius) var(--radius); }
+      .resultados-grid { grid-template-columns: 1fr; }
+      .equipo-grid { grid-template-columns: 1fr; gap: 16px; }
+      .portafolio-grid { columns: 2; }
+      .portafolio-header { flex-direction: column; align-items: flex-start; }
+      .hero-headline { font-size: clamp(52px, 14vw, 80px); }
+      .footer { flex-direction: column; align-items: flex-start; }
+      .footer-links { flex-wrap: wrap; gap: 16px; }
+      .nav-cta { display: none; }
+      .nosotros-img { aspect-ratio: 16/9; }
+      .team-img-wrap { aspect-ratio: 1/1; }
+    }
+
+    @media (max-width: 480px) {
+      .portafolio-grid { columns: 1; }
+      .portafolio-filters { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+
+<body class="lang-es">
+
+  <!-- CUSTOM CURSOR -->
+  <div class="cursor" id="cursor"></div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightbox-close">✕</button>
+    <img src="" alt="" id="lightbox-img" />
+  </div>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#nosotros" onclick="closeMobile()"><span data-lang="es">Nosotros</span><span data-lang="en">About</span></a>
+    <a href="#servicios" onclick="closeMobile()"><span data-lang="es">Servicios</span><span data-lang="en">Services</span></a>
+    <a href="#portafolio" onclick="closeMobile()"><span data-lang="es">Portafolio</span><span data-lang="en">Portfolio</span></a>
+    <a href="#equipo" onclick="closeMobile()"><span data-lang="es">Equipo</span><span data-lang="en">Team</span></a>
+    <a href="#contacto" onclick="closeMobile()" class="mobile-cta"><span data-lang="es">Cotizar →</span><span data-lang="en">Get a Quote →</span></a>
+  </div>
+
+  <!-- ============================================================
+       NAV
+  ============================================================ -->
+  <nav class="nav" id="nav">
+    <a href="#" class="nav-logo">Oso Negro</a>
+
+    <ul class="nav-links">
+      <li><a href="#nosotros"><span data-lang="es">Nosotros</span><span data-lang="en">About</span></a></li>
+      <li><a href="#servicios"><span data-lang="es">Servicios</span><span data-lang="en">Services</span></a></li>
+      <li><a href="#portafolio"><span data-lang="es">Portafolio</span><span data-lang="en">Portfolio</span></a></li>
+      <li><a href="#equipo"><span data-lang="es">Equipo</span><span data-lang="en">Team</span></a></li>
+      <li><a href="#contacto"><span data-lang="es">Contacto</span><span data-lang="en">Contact</span></a></li>
+    </ul>
+
+    <div class="nav-right">
+      <div class="lang-toggle">
+        <button class="lang-btn active" onclick="setLang('es')" id="btn-es">ES</button>
+        <span class="lang-sep">|</span>
+        <button class="lang-btn" onclick="setLang('en')" id="btn-en">EN</button>
+      </div>
+      <a href="https://wa.me/50769697157" target="_blank" class="nav-cta">
+        <span data-lang="es">Cotizar →</span>
+        <span data-lang="en">Get a Quote →</span>
+      </a>
+      <button class="hamburger" id="hamburger" onclick="toggleMobile()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section class="hero" id="inicio">
+    <div class="hero-bg">
+      <!--
+        ➡️ INSTRUCCIONES PARA FOTO DE HERO:
+        Opción A (recomendada): Reemplaza el CSS background-image de .hero-bg
+          con: background-image: url('TU_FOTO.jpg');
+        Opción B: Descomenta la etiqueta <img> abajo y añade tu foto.
+        Resolución mínima recomendada: 1920x1080px
+        Tipo de foto ideal: evento corporativo o deportivo, horizontal, acción
+      -->
+    </div>
+
+    <!-- VIDEO SHOWREEL — Descomenta cuando esté listo:
+    <video class="hero-bg-video" autoplay muted loop playsinline>
+      <source src="showreel.mp4" type="video/mp4" />
+    </video>
+    -->
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <p class="hero-eyebrow">
+        <span data-lang="es">Productora Audiovisual · Panamá</span>
+        <span data-lang="en">Audiovisual Production · Panama</span>
+      </p>
+
+      <h1 class="hero-headline">
+        <span class="line"><span data-lang-block="es">Creando</span><span data-lang-block="en" style="display:none">Creating</span></span>
+        <span class="line"><span data-lang-block="es">contenido</span><span data-lang-block="en" style="display:none">content</span></span>
+        <span class="line"><span data-lang-block="es">que deja huella.</span><span data-lang-block="en" style="display:none">that leaves a mark.</span></span>
+      </h1>
+
+      <p class="hero-sub">
+        <span data-lang="es">Fotografía, video y estrategia digital para marcas que quieren resultados reales.</span>
+        <span data-lang="en">Photography, video and digital strategy for brands that want real results.</span>
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#portafolio" class="btn-primary">
+          <span data-lang="es">Ver nuestro trabajo</span>
+          <span data-lang="en">See our work</span>
+        </a>
+        <a href="https://wa.me/50769697157" target="_blank" class="btn-secondary">
+          <span data-lang="es">Cotiza tu proyecto →</span>
+          <span data-lang="en">Get a quote →</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-scroll">
+      <span data-lang="es">Scroll</span>
+      <span data-lang="en">Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       NOSOTROS
+  ============================================================ -->
+  <section class="section section-light" id="nosotros">
+    <div class="section-inner">
+      <div class="nosotros-grid">
+
+        <div class="nosotros-img-wrap reveal">
+          <!--
+            ➡️ REEMPLAZAR: cambia el src por la ruta de tu foto grupal.
+            Foto recomendada: FOTOS_EQUIPO_HORIZONTAL-4.jpg
+            El src actual es un placeholder de color gris.
+          -->
+          <img
+            class="nosotros-img"
+            src="FOTOS_EQUIPO_HORIZONTAL-4.jpg"
+            alt="Equipo Oso Negro — Andrés, Valeria y Victoria"
+            onerror="this.style.background='#d4d1cb'; this.removeAttribute('src');"
+          />
+        </div>
+
+        <div class="nosotros-content">
+          <p class="section-label reveal">
+            <span data-lang="es">Nosotros</span>
+            <span data-lang="en">About Us</span>
+          </p>
+          <h2 class="section-title reveal reveal-delay-1">
+            <span data-lang="es">No somos solo una cámara. Somos tu equipo.</span>
+            <span data-lang="en">We're not just a camera. We're your team.</span>
+          </h2>
+          <p class="nosotros-text reveal reveal-delay-2">
+            <span data-lang="es">Oso Negro nació a finales de 2024 cuando decidimos combinar nuestras fuerzas y convertir años de experiencia en algo más grande. Somos Andrés, Valeria y Victoria — tres personas con habilidades distintas que trabajan como una sola máquina creativa.<br><br>
+            Nos especializamos en fotografía, video y contenido estratégico para marcas, eventos y experiencias en Panamá. Lo que realmente nos diferencia no es la cámara que usamos — es cómo entendemos tu negocio y tratamos tu proyecto como si fuera nuestro.</span>
+            <span data-lang="en">Oso Negro was born at the end of 2024 when we decided to combine our strengths and turn years of experience into something bigger. We are Andrés, Valeria and Victoria — three people with different skills working as one creative machine.<br><br>
+            We specialize in photography, video and strategic content for brands, events and experiences in Panama. What truly sets us apart isn't the camera we use — it's how we understand your business and treat your project as if it were our own.</span>
+          </p>
+
+          <blockquote class="nosotros-quote reveal reveal-delay-2">
+            <span data-lang="es">"No solo grabamos.<br>Pensamos en tus objetivos."</span>
+            <span data-lang="en">"We don't just record.<br>We think about your goals."</span>
+          </blockquote>
+
+          <div class="valores-grid reveal reveal-delay-3">
+            <div class="valor-card">
+              <div class="valor-icon">🎯</div>
+              <div class="valor-title"><span data-lang="es">Resultados primero</span><span data-lang="en">Results first</span></div>
+              <div class="valor-desc"><span data-lang="es">Cada proyecto tiene un objetivo y trabajamos para alcanzarlo.</span><span data-lang="en">Every project has a goal and we work to achieve it.</span></div>
+            </div>
+            <div class="valor-card">
+              <div class="valor-icon">🤝</div>
+              <div class="valor-title"><span data-lang="es">Trato humano</span><span data-lang="en">Human approach</span></div>
+              <div class="valor-desc"><span data-lang="es">Escuchamos antes de proponer. Entendemos tus necesidades.</span><span data-lang="en">We listen before proposing. We understand your needs.</span></div>
+            </div>
+            <div class="valor-card">
+              <div class="valor-icon">⚡</div>
+              <div class="valor-title"><span data-lang="es">Entrega organizada</span><span data-lang="en">Organized delivery</span></div>
+              <div class="valor-desc"><span data-lang="es">Procesos claros y material organizado desde el primer día.</span><span data-lang="en">Clear processes and organized material from day one.</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SERVICIOS
+  ============================================================ -->
+  <section class="section section-dark" id="servicios">
+    <div class="section-inner">
+      <div class="servicios-header">
+        <p class="section-label reveal">
+          <span data-lang="es">Servicios</span>
+          <span data-lang="en">Services</span>
+        </p>
+        <h2 class="section-title reveal reveal-delay-1">
+          <span data-lang="es">Lo que hacemos</span>
+          <span data-lang="en">What we do</span>
+        </h2>
+        <p class="servicios-sub reveal reveal-delay-2">
+          <span data-lang="es">Dos grandes áreas. Un solo equipo. Todo lo que tu marca necesita para verse y crecer.</span>
+          <span data-lang="en">Two core areas. One team. Everything your brand needs to look good and grow.</span>
+        </p>
+      </div>
+
+      <div class="servicios-grid reveal reveal-delay-2">
+
+        <!-- BLOQUE A -->
+        <div class="servicio-card">
+          <div class="servicio-num">01</div>
+          <div class="servicio-icon">📷</div>
+          <h3 class="servicio-title">
+            <span data-lang="es">Cobertura Audiovisual</span>
+            <span data-lang="en">Audiovisual Coverage</span>
+          </h3>
+          <p class="servicio-desc">
+            <span data-lang="es">Capturamos lo que importa. Eventos corporativos, deportivos, sociales y celebraciones — con fotografía y video de alta calidad y un equipo que llega preparado.</span>
+            <span data-lang="en">We capture what matters. Corporate, sports, social events and celebrations — with high-quality photography and video and a team that arrives prepared.</span>
+          </p>
+          <ul class="servicio-list">
+            <li><span data-lang="es">Fotografía profesional</span><span data-lang="en">Professional photography</span></li>
+            <li><span data-lang="es">Video y reels</span><span data-lang="en">Video and reels</span></li>
+            <li><span data-lang="es">Cobertura de eventos de cualquier escala</span><span data-lang="en">Event coverage at any scale</span></li>
+            <li><span data-lang="es">Cumpleaños y celebraciones</span><span data-lang="en">Birthdays and celebrations</span></li>
+            <li><span data-lang="es">Entrega digital organizada</span><span data-lang="en">Organized digital delivery</span></li>
+          </ul>
+          <a href="https://wa.me/50769697157" target="_blank" class="btn-servicio">
+            <span data-lang="es">Cotizar este servicio</span>
+            <span data-lang="en">Get a quote</span>
+            <span>→</span>
+          </a>
+        </div>
+
+        <!-- BLOQUE B -->
+        <div class="servicio-card">
+          <div class="servicio-num">02</div>
+          <div class="servicio-icon">📱</div>
+          <h3 class="servicio-title">
+            <span data-lang="es">Marketing Digital</span>
+            <span data-lang="en">Digital Marketing</span>
+          </h3>
+          <p class="servicio-desc">
+            <span data-lang="es">Más que publicar. Creamos contenido con estrategia, manejamos tus redes y corremos campañas pagadas — todo desde un solo equipo que conoce tu marca por dentro.</span>
+            <span data-lang="en">More than posting. We create strategic content, manage your social media and run paid campaigns — all from one team that knows your brand inside out.</span>
+          </p>
+          <ul class="servicio-list">
+            <li><span data-lang="es">Creación de contenido mensual (foto + video)</span><span data-lang="en">Monthly content creation (photo + video)</span></li>
+            <li><span data-lang="es">Manejo de redes sociales</span><span data-lang="en">Social media management</span></li>
+            <li><span data-lang="es">Gestión de campañas en Meta Ads</span><span data-lang="en">Meta Ads campaign management</span></li>
+            <li><span data-lang="es">Guiones, captions y plan de contenido</span><span data-lang="en">Scripts, captions and content plan</span></li>
+            <li><span data-lang="es">Reportes de desempeño</span><span data-lang="en">Performance reports</span></li>
+          </ul>
+          <a href="https://wa.me/50769697157" target="_blank" class="btn-servicio">
+            <span data-lang="es">Cotizar este servicio</span>
+            <span data-lang="en">Get a quote</span>
+            <span>→</span>
+          </a>
+        </div>
+
+      </div>
+
+      <p class="servicios-nota reveal">
+        <span data-lang="es">Cotizaciones personalizadas según tu proyecto · Respondemos casi cualquier día</span>
+        <span data-lang="en">Custom quotes for your project · We respond almost any day</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       RESULTADOS
+  ============================================================ -->
+  <section class="section section-light" id="resultados">
+    <div class="section-inner">
+      <div class="resultados-header">
+        <p class="section-label reveal">
+          <span data-lang="es">Resultados</span>
+          <span data-lang="en">Results</span>
+        </p>
+        <h2 class="section-title reveal reveal-delay-1">
+          <span data-lang="es">El trabajo habla por nosotros.</span>
+          <span data-lang="en">The work speaks for itself.</span>
+        </h2>
+        <p class="resultados-sub reveal reveal-delay-2">
+          <span data-lang="es">Números reales. Proyectos reales. Sin adornos.</span>
+          <span data-lang="en">Real numbers. Real projects. No fluff.</span>
+        </p>
+      </div>
+
+      <div class="resultados-grid">
+        <div class="resultado-card reveal">
+          <div class="resultado-emoji">🏐</div>
+          <div class="resultado-stat">+500K</div>
+          <div class="resultado-title">
+            <span data-lang="es">Views en 3 videos</span>
+            <span data-lang="en">Views in 3 videos</span>
+          </div>
+          <p class="resultado-desc">
+            <span data-lang="es">Una academia de volleyball en Panamá nos contrató para crear contenido para sus redes. En 3 meses y con solo 3 reels con guión estratégico, logramos medio millón de reproducciones. Los cupos se llenaron — y tuvieron que abrir nuevos horarios para cubrir la demanda.</span>
+            <span data-lang="en">A volleyball academy in Panama hired us to create content for their social media. In 3 months with just 3 scripted reels, we hit half a million views. Their spots filled up — and they had to open new class schedules to meet demand.</span>
+          </p>
+        </div>
+
+        <div class="resultado-card reveal reveal-delay-1">
+          <div class="resultado-emoji">🥋</div>
+          <div class="resultado-stat">
+            <span data-lang="es">Más alumnos.</span>
+            <span data-lang="en">More students.</span>
+          </div>
+          <div class="resultado-title">
+            <span data-lang="es">Más autoridad.</span>
+            <span data-lang="en">More authority.</span>
+          </div>
+          <p class="resultado-desc">
+            <span data-lang="es">Con una combinación de contenido orgánico para Instagram y campañas en Meta Ads, ayudamos a una academia de Jiu Jitsu a crecer su número de estudiantes y posicionarse como referente en su sector dentro de Panamá.</span>
+            <span data-lang="en">With a combination of organic Instagram content and Meta Ads campaigns, we helped a Jiu Jitsu academy grow their student count and position themselves as an authority in their sector across Panama.</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- MARQUEE CLIENTES -->
+      <div class="clientes-section reveal">
+        <p class="clientes-label">
+          <span data-lang="es">Marcas que han confiado en nosotros</span>
+          <span data-lang="en">Brands that have trusted us</span>
+        </p>
+        <div class="marquee-wrap">
+          <div class="marquee-track" id="marqueeTrack">
+            <!-- duplicated for seamless loop -->
+            <span class="marquee-item">Pedigree</span><span class="marquee-sep">·</span>
+            <span class="marquee-item">Casa Esperanza</span><span class="marquee-sep">·</span>
+            <span class="marquee-item">Gracie Barra</span><span class="marquee-sep">·</span>
+            <span class="marquee-item">Pedro Mandinga</span><span class="marquee-sep">·</span>
+            <span class="marquee-item">U. de La Sabana / LAMS</span><span class="marquee-sep">·</span>
+            <span class="marquee-item">Rana Dorada</span><span class="marquee-sep">·</span>
+            <span class="marquee-item">AHOPCA</span><span class="marquee-sep">·</span>
+            <span class="marquee-item">Omegapro</span><span class="marquee-sep">·</span>
+            <span class="marquee-item">Furia</span><span class="marquee-sep">·</span>
+            <span class="marquee-item">Piano Bar</span><span class="marquee-sep">·</span>
+            <span class="marquee-item">Jaecoo</span><span class="marquee-sep">·</span>
+            <span class="marquee-item">Flashbox</span><span class="marquee-sep">·</span>
+            <span class="marquee-item">Futbol Town</span><span class="marquee-sep">·</span>
+            <span class="marquee-item">Celtec</span><span class="marquee-sep">·</span>
+            <span class="marquee-item">Tantalo</span><span class="marquee-sep">·</span>
+            <span class="marquee-item">Synergy Energy</span><span class="marquee-sep">·</span>
+            <span class="marquee-item">Tech Horizons</span><span class="marquee-sep">·</span>
+            <span class="marquee-item">Simple AF</span><span class="marquee-sep">·</span>
+            <span class="marquee-item">Riu</span><span class="marquee-sep">·</span>
+            <!-- duplicate -->
+            <span class="marquee-item">Pedigree</span><span class="marquee-sep">·</span>
+            <span class="marquee-item">Casa Esperanza</span><span class="marquee-sep">·</span>
+            <span class="marquee-item">Gracie Barra</span><span class="marquee-sep">·</span>
+            <span class="marquee-item">Pedro Mandinga</span><span class="marquee-sep">·</span>
+            <span class="marquee-item">U. de La Sabana / LAMS</span><span class="marquee-sep">·</span>
+            <span class="marquee-item">Rana Dorada</span><span class="marquee-sep">·</span>
+            <span class="marquee-item">AHOPCA</span><span class="marquee-sep">·</span>
+            <span class="marquee-item">Omegapro</span><span class="marquee-sep">·</span>
+            <span class="marquee-item">Furia</span><span class="marquee-sep">·</span>
+            <span class="marquee-item">Piano Bar</span><span class="marquee-sep">·</span>
+            <span class="marquee-item">Jaecoo</span><span class="marquee-sep">·</span>
+            <span class="marquee-item">Flashbox</span><span class="marquee-sep">·</span>
+            <span class="marquee-item">Futbol Town</span><span class="marquee-sep">·</span>
+            <span class="marquee-item">Celtec</span><span class="marquee-sep">·</span>
+            <span class="marquee-item">Tantalo</span><span class="marquee-sep">·</span>
+            <span class="marquee-item">Synergy Energy</span><span class="marquee-sep">·</span>
+            <span class="marquee-item">Tech Horizons</span><span class="marquee-sep">·</span>
+            <span class="marquee-item">Simple AF</span><span class="marquee-sep">·</span>
+            <span class="marquee-item">Riu</span><span class="marquee-sep">·</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PORTAFOLIO
+  ============================================================ -->
+  <section class="section section-light" id="portafolio" style="padding-top: 0;">
+    <div class="section-inner">
+      <div class="portafolio-header reveal">
+        <div>
+          <p class="section-label">
+            <span data-lang="es">Portafolio</span>
+            <span data-lang="en">Portfolio</span>
+          </p>
+          <h2 class="section-title">
+            <span data-lang="es">Así se ve nuestro trabajo.</span>
+            <span data-lang="en">This is what our work looks like.</span>
+          </h2>
+          <p style="font-size:15px; font-weight:300; color:rgba(41,41,41,0.6); margin-top:10px;">
+            <span data-lang="es">Una muestra de lo que hacemos. Para ver el resto, visita nuestro Behance.</span>
+            <span data-lang="en">A sample of what we do. To see more, visit our Behance.</span>
+          </p>
+        </div>
+        <div class="portafolio-filters">
+          <button class="filter-btn active" data-filter="all">
+            <span data-lang="es">Todos</span><span data-lang="en">All</span>
+          </button>
+          <button class="filter-btn" data-filter="corporativo">
+            <span data-lang="es">Corporativo</span><span data-lang="en">Corporate</span>
+          </button>
+          <button class="filter-btn" data-filter="marcas">
+            <span data-lang="es">Marcas</span><span data-lang="en">Brands</span>
+          </button>
+        </div>
+      </div>
+
+      <!--
+        ➡️ INSTRUCCIONES PARA GALERÍA DE PORTAFOLIO:
+        1. Reemplaza cada src="PORT_X.jpg" con la ruta de tu foto real.
+        2. Mantén el atributo data-category: "corporativo" o "marcas"
+        3. Actualiza el alt con una descripción breve del trabajo.
+        4. Recomendación: 8-12 fotos en total.
+           - 4-6 de eventos corporativos
+           - 4-6 de contenido para marcas
+        5. Tamaño mínimo recomendado: 800px de ancho
+      -->
+      <div class="portafolio-grid" id="portafolioGrid">
+        <div class="port-item" data-category="corporativo">
+          <img src="PORT_1.jpg" alt="Evento corporativo — cobertura fotográfica" onerror="this.style.background='#c8c5be'"/>
+          <div class="port-overlay"><span class="port-overlay-icon">+</span></div>
+        </div>
+        <div class="port-item" data-category="marcas">
+          <img src="PORT_2.jpg" alt="Contenido para marca — redes sociales" onerror="this.style.background='#bab7b0'"/>
+          <div class="port-overlay"><span class="port-overlay-icon">+</span></div>
+        </div>
+        <div class="port-item" data-category="corporativo">
+          <img src="PORT_3.jpg" alt="Evento corporativo — fotografía de ambiente" onerror="this.style.background='#d0cdc7'"/>
+          <div class="port-overlay"><span class="port-overlay-icon">+</span></div>
+        </div>
+        <div class="port-item" data-category="marcas">
+          <img src="PORT_4.jpg" alt="Contenido para marca — video y foto" onerror="this.style.background='#c2bfb8'"/>
+          <div class="port-overlay"><span class="port-overlay-icon">+</span></div>
+        </div>
+        <div class="port-item" data-category="corporativo">
+          <img src="PORT_5.jpg" alt="Evento deportivo — cobertura" onerror="this.style.background='#cac7c0'"/>
+          <div class="port-overlay"><span class="port-overlay-icon">+</span></div>
+        </div>
+        <div class="port-item" data-category="marcas">
+          <img src="PORT_6.jpg" alt="Contenido estratégico para redes" onerror="this.style.background='#b8b5ae'"/>
+          <div class="port-overlay"><span class="port-overlay-icon">+</span></div>
+        </div>
+        <div class="port-item" data-category="corporativo">
+          <img src="PORT_7.jpg" alt="Cobertura audiovisual corporativa" onerror="this.style.background='#d4d1cb'"/>
+          <div class="port-overlay"><span class="port-overlay-icon">+</span></div>
+        </div>
+        <div class="port-item" data-category="marcas">
+          <img src="PORT_8.jpg" alt="Producción de contenido — marca deportiva" onerror="this.style.background='#c0bdb6'"/>
+          <div class="port-overlay"><span class="port-overlay-icon">+</span></div>
+        </div>
+        <div class="port-item" data-category="corporativo">
+          <img src="PORT_9.jpg" alt="Cobertura audiovisual — evento corporativo" onerror="this.style.background='#c8c5be'"/>
+          <div class="port-overlay"><span class="port-overlay-icon">+</span></div>
+        </div>
+      </div>
+
+      <div class="portafolio-cta-wrap reveal">
+        <a href="https://www.behance.net/somososonegro" target="_blank" class="btn-behance">
+          <span data-lang="es">Ver portafolio completo en Behance</span>
+          <span data-lang="en">See full portfolio on Behance</span>
+          <span>↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       EQUIPO
+  ============================================================ -->
+  <section class="section section-dark" id="equipo">
+    <div class="section-inner">
+      <div class="equipo-header">
+        <p class="section-label reveal">
+          <span data-lang="es">El Equipo</span>
+          <span data-lang="en">The Team</span>
+        </p>
+        <h2 class="section-title reveal reveal-delay-1">
+          <span data-lang="es">Las caras detrás de Oso Negro.</span>
+          <span data-lang="en">The faces behind Oso Negro.</span>
+        </h2>
+        <p class="equipo-sub reveal reveal-delay-2">
+          <span data-lang="es">Tres personas. Tres habilidades distintas. Un solo resultado.</span>
+          <span data-lang="en">Three people. Three different skills. One result.</span>
+        </p>
+      </div>
+
+      <div class="equipo-grid">
+
+        <!-- ANDRÉS -->
+        <div class="team-card reveal">
+          <div class="team-img-wrap">
+            <!--
+              ➡️ REEMPLAZAR src con la foto individual de Andrés.
+              Nombre sugerido del archivo: foto-andres.jpg
+              Tamaño recomendado: 600x800px mínimo (formato portrait/vertical)
+            -->
+            <img class="team-img" src="foto-andres.jpg" alt="Andrés Taieb"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="team-img-placeholder" style="display:none">AT</div>
+          </div>
+          <div class="team-info">
+            <h3 class="team-name">Andrés Taieb</h3>
+            <p class="team-role">
+              <span data-lang="es">Fotografía · Video · Dirección Audiovisual</span>
+              <span data-lang="en">Photography · Video · Audiovisual Direction</span>
+            </p>
+            <p class="team-desc">
+              <span data-lang="es">Andrés es el ojo detrás del lente y la primera cara que verás cuando llegues a Oso Negro. Como fotógrafo y videógrafo principal, dirige cada producción con criterio creativo y una obsesión silenciosa por la calidad. Él fue quien empezó todo — y quien sigue empujando los estándares hacia arriba.</span>
+              <span data-lang="en">Andrés is the eye behind the lens and the first face you'll meet at Oso Negro. As lead photographer and videographer, he directs every production with creative vision and a quiet obsession with quality. He started it all — and keeps pushing the standards higher.</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- VALERIA -->
+        <div class="team-card reveal reveal-delay-1">
+          <div class="team-img-wrap">
+            <!--
+              ➡️ REEMPLAZAR src con la foto individual de Valeria.
+              Nombre sugerido: foto-valeria.jpg
+            -->
+            <img class="team-img" src="foto-valeria.jpg" alt="Valeria Castro"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="team-img-placeholder" style="display:none">VC</div>
+          </div>
+          <div class="team-info">
+            <h3 class="team-name">Valeria Castro</h3>
+            <p class="team-role">
+              <span data-lang="es">Community Manager · Edición Fotográfica · Producción</span>
+              <span data-lang="en">Community Manager · Photo Editing · Production</span>
+            </p>
+            <p class="team-desc">
+              <span data-lang="es">Valeria es el motor operativo de Oso Negro. Escribe los guiones, edita las fotografías, maneja las redes, organiza los calendarios y cuando el proyecto lo pide, está en el set con cámara en mano. Si algo funciona con precisión en esta empresa, es porque Valeria lo coordinó.</span>
+              <span data-lang="en">Valeria is the operational engine of Oso Negro. She writes scripts, edits photos, manages social media, organizes schedules, and when the project calls for it, she's on set with camera in hand. If something runs smoothly in this company, it's because Valeria coordinated it.</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- VICTORIA -->
+        <div class="team-card reveal reveal-delay-2">
+          <div class="team-img-wrap">
+            <!--
+              ➡️ REEMPLAZAR src con la foto individual de Victoria.
+              Nombre sugerido: foto-victoria.jpg
+            -->
+            <img class="team-img" src="foto-victoria.jpg" alt="Victoria Castro"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="team-img-placeholder" style="display:none">VC</div>
+          </div>
+          <div class="team-info">
+            <h3 class="team-name">Victoria Castro</h3>
+            <p class="team-role">
+              <span data-lang="es">Marketing · Estrategia Digital · Edición de Video</span>
+              <span data-lang="en">Marketing · Digital Strategy · Video Editing</span>
+            </p>
+            <p class="team-desc">
+              <span data-lang="es">Victoria piensa en el por qué antes de ejecutar el qué. Es la mente estratégica del equipo: diseña las campañas, edita los videos y se asegura de que cada pieza de contenido tenga un propósito real. Como Gen Z de nacimiento, trae una mirada fresca y nativa al mundo digital que se nota en cada pieza que toca. Cuando el proyecto necesita más manos, también está detrás de la cámara.</span>
+              <span data-lang="en">Victoria thinks about the why before executing the what. She's the strategic mind of the team: designing campaigns, editing videos and ensuring every piece of content has real purpose. As a true Gen Z, she brings a fresh, native digital perspective that shows in everything she touches. When the project needs extra hands, she's behind the camera too.</span>
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CONTACTO
+  ============================================================ -->
+  <section class="section section-dark" id="contacto" style="border-top: 1px solid rgba(228,226,221,0.08);">
+    <div class="section-inner">
+      <div class="contacto-inner">
+
+        <div class="contacto-text">
+          <p class="section-label reveal">
+            <span data-lang="es">Contacto</span>
+            <span data-lang="en">Contact</span>
+          </p>
+          <h2 class="contacto-title reveal reveal-delay-1">
+            <span data-lang="es">Hablemos de tu proyecto.</span>
+            <span data-lang="en">Let's talk about your project.</span>
+          </h2>
+          <p class="contacto-desc reveal reveal-delay-2">
+            <span data-lang="es">Cuéntanos qué necesitas. Sin formularios largos, sin esperas innecesarias. Respondemos rápido — casi cualquier día.</span>
+            <span data-lang="en">Tell us what you need. No long forms, no unnecessary waits. We respond fast — almost any day.</span>
+          </p>
+        </div>
+
+        <div class="contacto-actions reveal reveal-delay-2">
+          <div class="contact-btn-group">
+            <a href="https://wa.me/50769697157" target="_blank" class="btn-contact btn-whatsapp">
+              <span class="btn-contact-icon">💬</span>
+              <span class="btn-contact-text">
+                <span data-lang="es">Escríbenos por WhatsApp</span>
+                <span data-lang="en">Message us on WhatsApp</span>
+              </span>
+              <span class="btn-contact-arrow">→</span>
+            </a>
+            <a href="mailto:somososonegro@gmail.com" class="btn-contact btn-email">
+              <span class="btn-contact-icon">✉️</span>
+              <span class="btn-contact-text">somososonegro@gmail.com</span>
+              <span class="btn-contact-arrow">→</span>
+            </a>
+          </div>
+
+          <div class="contacto-info">
+            <div class="contacto-info-row">
+              <span>📍</span>
+              <span>Piso 3, Plaza Prestige Storage, Llano Bonito, Panamá</span>
+            </div>
+            <div class="contacto-socials">
+              <a href="https://instagram.com/somososonegro" target="_blank" class="social-link">
+                ↗ Instagram
+              </a>
+              <a href="https://www.behance.net/somososonegro" target="_blank" class="social-link">
+                ↗ Behance
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer">
+    <div>
+      <div class="footer-logo">Oso Negro</div>
+      <div class="footer-slogan">
+        <span data-lang="es">Creando contenido que deja huella.</span>
+        <span data-lang="en">Creating content that leaves a mark.</span>
+      </div>
+    </div>
+    <nav class="footer-links">
+      <a href="#nosotros"><span data-lang="es">Nosotros</span><span data-lang="en">About</span></a>
+      <a href="#servicios"><span data-lang="es">Servicios</span><span data-lang="en">Services</span></a>
+      <a href="#portafolio"><span data-lang="es">Portafolio</span><span data-lang="en">Portfolio</span></a>
+      <a href="#equipo"><span data-lang="es">Equipo</span><span data-lang="en">Team</span></a>
+      <a href="#contacto"><span data-lang="es">Contacto</span><span data-lang="en">Contact</span></a>
+      <a href="https://instagram.com/somososonegro" target="_blank">Instagram</a>
+      <a href="https://www.behance.net/somososonegro" target="_blank">Behance</a>
+    </nav>
+    <div class="footer-copy">© 2025 Oso Negro · @somososonegro · Panamá</div>
+  </footer>
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script>
+    // ── CURSOR ──────────────────────────────────────────────────
+    const cursor = document.getElementById('cursor');
+    document.addEventListener('mousemove', e => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+    });
+    document.querySelectorAll('a, button, .port-item, .filter-btn').forEach(el => {
+      el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+      el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+    });
+
+    // ── NAV SCROLL ───────────────────────────────────────────────
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // ── MOBILE MENU ──────────────────────────────────────────────
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    function toggleMobile() {
+      hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+      document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+    }
+    function closeMobile() {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    // ── LANGUAGE TOGGLE ──────────────────────────────────────────
+    function setLang(lang) {
+      document.body.className = document.body.className.replace(/lang-\w+/, '') + ' lang-' + lang;
+      document.getElementById('btn-es').classList.toggle('active', lang === 'es');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+
+      // handle data-lang-block for hero lines
+      document.querySelectorAll('[data-lang-block]').forEach(el => {
+        const elLang = el.getAttribute('data-lang-block');
+        el.style.display = (elLang === lang) ? 'block' : 'none';
+      });
+    }
+    // Init lang blocks
+    setLang('es');
+
+    // ── SCROLL REVEAL ────────────────────────────────────────────
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(el => observer.observe(el));
+
+    // ── PORTFOLIO FILTER ─────────────────────────────────────────
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const portItems = document.querySelectorAll('.port-item');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+
+        portItems.forEach(item => {
+          const show = filter === 'all' || item.dataset.category === filter;
+          item.style.opacity = show ? '1' : '0';
+          item.style.transform = show ? 'scale(1)' : 'scale(0.95)';
+          item.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+          setTimeout(() => {
+            item.style.display = show ? 'block' : 'none';
+          }, show ? 0 : 400);
+          if (show) {
+            requestAnimationFrame(() => {
+              item.style.opacity = '1';
+              item.style.transform = 'scale(1)';
+            });
+          }
+        });
+      });
+    });
+
+    // ── LIGHTBOX ─────────────────────────────────────────────────
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxClose = document.getElementById('lightbox-close');
+
+    portItems.forEach(item => {
+      item.addEventListener('click', () => {
+        const img = item.querySelector('img');
+        if (img && img.src && !img.src.includes('PORT_')) {
+          lightboxImg.src = img.src;
+          lightboxImg.alt = img.alt;
+          lightbox.classList.add('open');
+          document.body.style.overflow = 'hidden';
+        }
+      });
+    });
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', e => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    // ── SMOOTH SCROLL OFFSET (for fixed nav) ─────────────────────
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          const offset = 80;
+          const top = target.getBoundingClientRect().top + window.scrollY - offset;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
